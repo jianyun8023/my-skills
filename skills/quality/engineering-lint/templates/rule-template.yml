@@ -1,36 +1,39 @@
-# 规则设计记录示例。不要直接当作 Linter 可执行配置。
+# 规则设计示例，使用项目已有工具表达实际检查。
 id: ARCH-012
-name: public-package-imports
+name: no-direct-dependency
 category: architecture
 status: proposed
 severity: warning
-summary: 跨包调用只能依赖已声明的公共入口。
+summary: 禁止模块 A 直接引用 C，允许通过 B 的公开入口间接使用。
 source_of_truth:
-  - "@store/core 的公开导出表"
+  - 模块依赖约定和 B 的公开接口清单
 scope:
-  languages: [TypeScript]
-  include: ["app/**/*.ts"]
-  exclude: []
+  include: [A 的生产代码]
+  exclude: [独立的测试目标]
 matcher:
-  tool: 项目现有的依赖边检查
-  rule_or_query: 解析导入和再导出，检查跨包引用的子路径是否已公开。
-reason: 直接引用内部实现会让调用方依赖未承诺兼容的路径。
-message: "ARCH-012 跨包访问了内部实现。请从对应的公开入口导入。"
+  tool: 项目现有的依赖检查
+  rule_or_query: 解析引用的直接目标，拦截 A 直接引用 C 的依赖边。
+  identity: [规则 ID, 目标配置, 来源模块, 直接依赖模块]
+  counting: 每条不同的依赖边计一次
+reason: 绕过公开契约会使调用方依赖未保证兼容的实现。
+message: "ARCH-012 A 直接访问 C 的内部实现，请改用 B 的公开查询入口。"
 fix:
-  guidance: "从 @store/core/query 导入 get。"
+  guidance: 使用 B 已公开的查询能力，保留调用方的结果和失败语义。
   autofix: false
-exceptions:
-  - scope: 同一包内的相对引用
-    reason: 包内部允许组织私有实现。
 tests:
   allowed:
-    - "import { get } from '@store/core'"
+    - A → B
   forbidden:
-    - "import { get } from '@store/core/src/query'"
-    - "export { get } from '@store/core/src/query'"
+    - A → C
+    - A → 别名（解析后直接指向 C）
   near_miss:
-    - "import { get } from '@store/core/query'"
+    - A → B → C
+    - A → D → C 同样不违反本条直接引用限制
+  scope:
+    - 同一引用位于生产目标时命中，位于独立测试目标时不命中
+  incomplete:
+    - 未能解析目标时标明检查不完整，不能报告全部通过
 migration:
   baseline: none
-  removal_condition: 历史违规修复后移除相应的豁免。
-owner: 公共包维护者
+  removal_condition: 如有存量豁免，核实适用配置均已消除该依赖后再清理。
+owner: 模块边界维护者

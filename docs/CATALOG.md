@@ -1,6 +1,6 @@
 # Skill 目录索引
 
-> 自动生成于 2026-12-12 10:42:19，请勿手动编辑。
+> 自动生成于 2026-12-12 10:47:11，请勿手动编辑。
 > 运行 `./scripts/catalog.sh` 重新生成。
 
 ## 开发方法论 (1)
@@ -28,11 +28,12 @@
 | [`java-db-migration`](../skills/java/java-db-migration/) | Use when creating MyBatis Migration scripts for schema changes such as new tables, added columns, and index updates. ... (附: reference) |
 | [`java-dto-converter`](../skills/java/java-dto-converter/) | Use when creating DTOs and MapStruct converters in Spring Boot layered projects. Covers naming, validation annotation... (附: reference) |
 
-## 质量保证 (1)
+## 质量保证 (2)
 
 | Skill | 描述 |
 |-------|------|
-| [`engineering-lint`](../skills/quality/engineering-lint/) | Use when auditing, designing, implementing or verifying lint rules, static analysis, architecture checks or CI qualit... (附: reference templates) |
+| [`engineering-lint`](../skills/quality/engineering-lint/) | Use when designing, auditing or fixing lint rules, static analysis, architecture checks, baselines or CI quality gate... (附: reference templates) |
+| [`verification-audit`](../skills/quality/verification-audit/) | Use when reviewing test results, CI runs, scan reports or build artifacts to check a claim of coverage, regression, r... |
 
 ## 工具配置 (5)
 
@@ -52,4 +53,4 @@
 
 ---
 
-**共计 17 个 Skill**
+**共计 18 个 Skill**

@@ -1,0 +1,4 @@
+interface:
+  display_name: "验证结论复核"
+  short_description: "复核测试、CI 报告和交付物，判断变更、修复与验收结论是否有据可查"
+  default_prompt: "用 $verification-audit 核对这些结果能支持哪些结论，指出依据、证据缺口和最小补证方式。"

@@ -1,6 +1,6 @@
 ---
 name: engineering-lint
-description: Use when auditing, designing, implementing or verifying lint rules, static analysis, architecture checks or CI quality gates. Skip routine lint runs, formatting and isolated fixes with no rule changes.
+description: Use when designing, auditing or fixing lint rules, static analysis, architecture checks, baselines or CI quality gates. Verify detection and enforcement. Skip routine runs and reviews of past results alone.
 ---
 
 # Engineering Lint · 工程规则治理
@@ -18,7 +18,7 @@ description: Use when auditing, designing, implementing or verifying lint rules,
 
 ## 不适用
 
-只运行现有 lint、格式化、修一处普通报错，直接按项目约定处理。讨论组件是否值得抽取属于设计判断。只有存在明确可检查的约束时，才考虑把它设为规则。
+只运行现有 lint、格式化、修一处普通报错，直接按项目约定处理。仅判断某次报告能证明什么时，复核运行证据即可。讨论组件是否值得抽取属于设计判断。
 
 ## 先确认检查实际覆盖了什么
 
@@ -30,12 +30,15 @@ description: Use when auditing, designing, implementing or verifying lint rules,
 
 明确什么输入违规、什么相似输入合法，以及违反哪条项目约定。优先修复已有规则的配置或覆盖缺口，再考虑内建检查、类型系统、依赖图或自定义规则。没有可靠判据时建议契约测试、运行验证或人工审查。
 
-例如，项目禁止公共核心依赖 UI，可以检查解析后的依赖边。单凭函数名或行数无法判断两个模块是否重复实现了业务策略。需要比较检测机制、基线和 CI 策略时查阅[实施参考](reference.md)。
+把约束写成可验证的关系，明确主体、目标、适用范围与禁止的路径。例如，禁止直接引用和禁止经第三方间接引入需要不同的检查。涉及依赖方向、专用入口、测试隔离或交付清单时，参考[规则与反例](examples.md)。只采用当前项目已确认的约束。
+
+选择检测机制、核对历史基线或设计 CI 跳过条件时查阅[实施参考](reference.md)。
 
 ## 实施与验证
 
-- 沿用项目规则 ID 和严重级别约定，限定范围和有理由的例外。诊断应定位违规、说明原因并指出可用的接口或修复方向。自定义规则可参考[具体样例](examples.md)。需要记录设计时才用[规则模板](templates/rule-template.yml)，直接使用工具原生格式落地。
-- 先用合法、违规、相似但合法的样例验证目标规则。确认违规命中正确的规则和位置，合法样例确实进入检查。配置解析失败、无匹配文件或其他规则报错都无法证明目标规则有效。
+- 沿用项目规则 ID 和严重级别约定，限定范围和有理由的例外。诊断应定位违规、说明原因并指出可用的接口或修复方向。需要记录设计时才用[规则模板](templates/rule-template.yml)，直接使用工具原生格式落地。
+- 分别检验匹配逻辑和实际扫描范围。用合法、违规及相似合法样例验证规则与位置。受目录或变体控制时，把同一输入放进应检查和应排除的位置，走项目实际入口并核对退出码。
+- 验证检查器自身失败时的输出。解析不全、依赖解析失败或预期目标未被扫描时，保留已发现的问题并标明缺口，不把旧报告或零命中当作本次通过。
 - 遵守项目现有阻断策略。需要渐进启用时，只豁免可识别的存量。验证新增违规仍失败，修复后能收缩基线。避免全量重建基线、整目录忽略或降低现有门槛来消除失败。
 - 接入 CI 时对齐本地和 CI 的版本、配置、扫描目标与命令，验证失败会传到任务出口。修改远端规则或分支保护需要用户明确要求。
 - 调整实现后运行受影响的行为检查。具体阻碍只影响部分验证时，完成其余可做的工作，区分实测、静态推断与未验证范围。

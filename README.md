@@ -21,7 +21,8 @@ my-skills/
 │   │   ├── github-actions-multi-platform-build/
 │   │   └── grafana-alloy-hcl/
 │   ├── quality/                    # 质量保证
-│   │   └── engineering-lint/
+│   │   ├── engineering-lint/
+│   │   └── verification-audit/
 │   ├── tooling/                    # 工具配置
 │   │   ├── calibre-book-screening/
 │   │   ├── calibre-drafts-api/
@@ -125,11 +126,12 @@ cp templates/SKILL_TEMPLATE.md skills/<category>/<skill-name>/SKILL.md
 | `fnos-fpk-dev` | 飞牛 fnOS FPK 应用包开发，含目录结构、生命周期脚本、权限与资源声明 |
 | `surge-configuration` | Surge 代理工具配置，含规则、策略、DNS、MITM 等 |
 
-### 质量保证 (1)
+### 质量保证 (2)
 
 | Skill | 描述 |
 |-------|------|
-| [`engineering-lint`](skills/quality/engineering-lint/SKILL.md) | 诊断规则误报与漏报，验证扫描范围、基线及 CI 阻断效果，按需实施改动 |
+| [`engineering-lint`](skills/quality/engineering-lint/SKILL.md) | 设计和验证检查规则，诊断误报、漏报、基线及 CI 阻断问题 |
+| [`verification-audit`](skills/quality/verification-audit/SKILL.md) | 复核已有测试、报告与制品能否证明覆盖、回归、修复或验收结论 |
 
 ### 工作流 & 协作 (1)
 
@@ -148,7 +150,7 @@ cp templates/SKILL_TEMPLATE.md skills/<category>/<skill-name>/SKILL.md
 | 工具配置 | `skills/tooling/` | 平台开发、代理工具等 |
 | 工作流 | `skills/workflow/` | AI 协作流程、上下文收集 |
 | 开发方法论 | `skills/development/` | 组件提取、职责分层与持续架构治理 |
-| 质量保证 | `skills/quality/` | 工程 Lint、静态分析、架构规则与 CI 质量门禁 |
+| 质量保证 | `skills/quality/` | 工程 Lint、架构规则、CI 门禁与验证结论复核 |
 | AI 提示 | `skills/prompting/` | 提示技巧（待添加） |
 
 ## 工作原理
