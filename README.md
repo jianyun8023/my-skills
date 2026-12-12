@@ -68,6 +68,8 @@ my-skills/
 > | Gemini CLI | `~/.gemini/skills/` | 符号链接 | 原生支持 |
 > | Gemini Antigravity | `~/.gemini/antigravity/skills/` | 复制 | 不支持符号链接 |
 
+上面的脚本只管理表中的四个工具。在 [Codex](https://learn.chatgpt.com/docs/build-skills) 中使用时，将需要的完整技能目录复制或链接到 `~/.agents/skills/`。已有同名技能时先比对并备份，避免重复加载。
+
 ### 新建 Skill
 
 ```bash
@@ -92,7 +94,7 @@ cp templates/SKILL_TEMPLATE.md skills/<category>/<skill-name>/SKILL.md
 
 | Skill | 描述 |
 |-------|------|
-| [`component-governance`](skills/development/component-governance/) | 根据真实消费者与项目规则处理组件提取、复用、分层和持续治理，避免过度抽象与机械拆分 |
+| [`component-governance`](skills/development/component-governance/SKILL.md) | 依据真实调用方评审或实施组件与模块复用，核对状态归属、接口和依赖方向 |
 
 ### Java 技术栈 (5)
 
@@ -127,13 +129,13 @@ cp templates/SKILL_TEMPLATE.md skills/<category>/<skill-name>/SKILL.md
 
 | Skill | 描述 |
 |-------|------|
-| `engineering-lint` | 主动审计当前项目的 Lint、静态分析与架构规则；优先复用现有工具，按需创建经过测试的自定义规则并接入 CI |
+| [`engineering-lint`](skills/quality/engineering-lint/SKILL.md) | 诊断规则误报与漏报，验证扫描范围、基线及 CI 阻断效果，按需实施改动 |
 
 ### 工作流 & 协作 (1)
 
 | Skill | 描述 |
 |-------|------|
-| `context-detective` | 按决策需要探索代码库，核实实现、依赖与影响；证据充分后继续任务，跳过精确低风险修改 |
+| [`context-detective`](skills/workflow/context-detective/SKILL.md) | 从症状或代码线索追踪实际路径、调用方与约束，查清影响决策的未知信息 |
 
 > 完整索引见 [docs/CATALOG.md](docs/CATALOG.md)
 

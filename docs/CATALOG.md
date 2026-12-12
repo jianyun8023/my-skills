@@ -1,13 +1,13 @@
 # Skill 目录索引
 
-> 自动生成于 2026-11-19 09:22:00，请勿手动编辑。
+> 自动生成于 2026-12-12 10:42:19，请勿手动编辑。
 > 运行 `./scripts/catalog.sh` 重新生成。
 
 ## 开发方法论 (1)
 
 | Skill | 描述 |
 |-------|------|
-| [`component-governance`](../skills/development/component-governance/) | 处理 UI 组件与非 UI 模块的提取、复用、职责分层和持续架构治理。 在需要判断抽象价值、状态归属、依赖边界、共享包契约或审查架构漂移时使用； 根据真实调用方和项目规则推进，避免过度抽象与按行数机械拆文件。 不用于没有边界变化的普通... |
+| [`component-governance`](../skills/development/component-governance/) | Use when deciding whether to reuse, extract or merge UI components or non-UI modules, move state, or review dependenc... (附: references) |
 
 ## DevOps & CI/CD (4)
 
@@ -32,7 +32,7 @@
 
 | Skill | 描述 |
 |-------|------|
-| [`engineering-lint`](../skills/quality/engineering-lint/) | Use when proactively auditing or improving a software repository's lint, static analysis, architecture rules, depende... (附: reference templates) |
+| [`engineering-lint`](../skills/quality/engineering-lint/) | Use when auditing, designing, implementing or verifying lint rules, static analysis, architecture checks or CI qualit... (附: reference templates) |
 
 ## 工具配置 (5)
 
@@ -48,7 +48,7 @@
 
 | Skill | 描述 |
 |-------|------|
-| [`context-detective`](../skills/workflow/context-detective/) | Ground codebase decisions in task-relevant evidence when implementation, dependencies, conventions, or impact are unc... |
+| [`context-detective`](../skills/workflow/context-detective/) | Use when tracing unfamiliar code, unexplained bugs, or uncertain change impact. Verify the active path, contracts and... |
 
 ---
 

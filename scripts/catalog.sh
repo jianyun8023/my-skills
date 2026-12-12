@@ -96,8 +96,6 @@ generate_catalog() {
 
             local skill_name
             skill_name="$(basename "$skill_dir")"
-            local name
-            name="$(parse_field "$skill_file" "name")"
             local desc
             desc="$(parse_field "$skill_file" "description")"
 
@@ -109,6 +107,7 @@ generate_catalog() {
             # 检查附加文件
             local extras=""
             [ -f "$skill_dir/reference.md" ] && extras="$extras reference"
+            [ -d "$skill_dir/references" ] && extras="$extras references"
             [ -d "$skill_dir/templates" ] && extras="$extras templates"
             if [ -n "$extras" ]; then
                 extras=" (附:$extras)"

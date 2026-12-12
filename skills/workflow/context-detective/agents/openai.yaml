@@ -1,0 +1,4 @@
+interface:
+  display_name: "上下文探索"
+  short_description: "从实际入口和调用链核对代码行为、依赖约束与改动影响范围"
+  default_prompt: "用 $context-detective 追踪这个问题的实际执行路径，说明关键证据和仍需验证的条件。"

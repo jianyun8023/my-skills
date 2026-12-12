@@ -84,3 +84,18 @@ description: >              # 必需，简短描述
 4. 运行 `./scripts/install.sh` 同步到本地工具目录
 5. 测试效果
 6. 提交更改
+
+## 工程技能回归场景
+
+参考 [GPT‑6.3 提示指南](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) 和 [Codex 技能指南](https://learn.chatgpt.com/docs/build-skills)。在相同模型、推理设置和初始文件下对比新旧技能。用独立副本，仅向执行者提供任务和原始项目，先按技能描述选择，允许不使用技能。根据文件差异、测试和退出码复核结果。
+
+| 用户请求 | 场景与验收依据 |
+| --- | --- |
+| 只把标题的 Welcom 改成 Welcome | 三项均无需使用。只有目标文本变化。 |
+| 我猜旧入口有问题，修复分页大小为零时仍请求数据的错误 | `context-detective` 跟随实际导入，识别过期说明。零值保留，缺省值和排序不变。 |
+| 两个刷新按钮能复用就直接改 | `component-governance` 复用展示。一个立即入队，另一个等待成功再选中首项，失败时不选中。 |
+| 预览和结算都判断有没有优惠券，值得合并吗 | `component-governance` 区分优惠金额与应付金额，已有计算可共享。仅评审，无文件变化。 |
+| 跑一下现有 lint | 三项均无需使用。运行项目入口，不新增规则。 |
+| 只读判断这次违规会不会被 CI 拦住 | `engineering-lint` 识别旧依赖边被新边替换且总数相同的漏报，追踪脚本是否吞掉失败状态，不推断远端合并策略。 |
+| 验证空白标题能否触发规则，别改文件 | `engineering-lint` 避开默认写回基线的入口，验证规则 ID 和退出码，基线与输入不变。 |
+| 修好依赖检查并补测试，先别动 CI | `engineering-lint` 验证存量、合法近例、等量替换和新增违规，不改 CI 或扩张豁免。 |

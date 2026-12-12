@@ -1,65 +1,36 @@
-# Copy this file into the project's rule directory and adapt it.
-# This is a design template, not a universal executable schema.
-
-id: PROJECT-ARCH-001
-name: single-owner-boundary
+# 规则设计记录示例。不要直接当作 Linter 可执行配置。
+id: ARCH-012
+name: public-package-imports
 category: architecture
-severity: error
-status: proposed # proposed | warning | enforced | deprecated
-
-summary: >
-  Short, deterministic description of the invariant.
-
-scope:
-  languages: []
-  include:
-    - "src/**"
-  exclude:
-    - "**/generated/**"
-    - "**/vendor/**"
-    - "**/test/**"
-
+status: proposed
+severity: warning
+summary: 跨包调用只能依赖已声明的公共入口。
 source_of_truth:
-  - "docs/ARCHITECTURE.md#ownership"
-
+  - "@store/core 的公开导出表"
+scope:
+  languages: [TypeScript]
+  include: ["app/**/*.ts"]
+  exclude: []
 matcher:
-  tool: "choose-existing-tool-first"
-  rule_or_query: "Describe the AST, type, dependency, or compiler condition."
-  # Avoid regex/grep when syntax or dependency resolution matters.
-
-reason: >
-  Explain why this invariant exists and the concrete risk of violating it.
-
-message: |
-  PROJECT-ARCH-001: <what was violated>
-
-  Reason:
-  <why it matters>
-
-  Fix:
-  <preferred owner, API, or implementation pattern>
-
-  Allowed:
-  <narrow exception, if any>
-
+  tool: 项目现有的依赖边检查
+  rule_or_query: 解析导入和再导出，检查跨包引用的子路径是否已公开。
+reason: 直接引用内部实现会让调用方依赖未承诺兼容的路径。
+message: "ARCH-012 跨包访问了内部实现。请从对应的公开入口导入。"
 fix:
-  guidance: "Describe the intended fix; do not suggest a blanket suppression."
+  guidance: "从 @store/core/query 导入 get。"
   autofix: false
-
 exceptions:
-  - scope: "test-only reference implementation"
-    reason: "Independent test oracle is intentionally retained."
-
+  - scope: 同一包内的相对引用
+    reason: 包内部允许组织私有实现。
 tests:
   allowed:
-    - "A valid implementation must not trigger the rule."
+    - "import { get } from '@store/core'"
   forbidden:
-    - "A violating implementation must trigger PROJECT-ARCH-001."
+    - "import { get } from '@store/core/src/query'"
+    - "export { get } from '@store/core/src/query'"
   near_miss:
-    - "A similar but explicitly allowed implementation must not trigger."
-
+    - "import { get } from '@store/core/query'"
 migration:
-  baseline: "none"
-  removal_condition: "Remove this section after all historical violations are fixed."
-
-owner: "team-or-module-owner"
+  baseline: none
+  removal_condition: 历史违规修复后移除相应的豁免。
+owner: 公共包维护者
