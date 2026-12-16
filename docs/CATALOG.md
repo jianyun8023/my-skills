@@ -1,6 +1,6 @@
 # Skill 目录索引
 
-> 自动生成于 2026-12-12 10:47:11，请勿手动编辑。
+> 自动生成于 2026-12-16 10:37:45，请勿手动编辑。
 > 运行 `./scripts/catalog.sh` 重新生成。
 
 ## 开发方法论 (1)
@@ -35,7 +35,7 @@
 | [`engineering-lint`](../skills/quality/engineering-lint/) | Use when designing, auditing or fixing lint rules, static analysis, architecture checks, baselines or CI quality gate... (附: reference templates) |
 | [`verification-audit`](../skills/quality/verification-audit/) | Use when reviewing test results, CI runs, scan reports or build artifacts to check a claim of coverage, regression, r... |
 
-## 工具配置 (5)
+## 工具配置 (6)
 
 | Skill | 描述 |
 |-------|------|
@@ -43,6 +43,7 @@
 | [`calibre-drafts-api`](../skills/tooling/calibre-drafts-api/) | Use when submitting, canceling, or reviewing Calibre metadata draft operations through the drafts API, including upda... |
 | [`calibre-library`](../skills/tooling/calibre-library/) | Use when browsing, searching, or downloading books from a Calibre library through its read-only AJAX API. Covers sear... (附: reference) |
 | [`fnos-fpk-dev`](../skills/tooling/fnos-fpk-dev/) | Use when developing fnOS FPK packages, writing lifecycle scripts, or configuring manifest, privilege, resource, wizar... (附: reference) |
+| [`otty`](../skills/tooling/otty/) | Use when the user asks to control Otty windows, tabs, panes, commands, agents or SSH sessions from Codex Desktop or i... |
 | [`surge-configuration`](../skills/tooling/surge-configuration/) | Use when editing Surge `.conf` or `.dconf` profiles, troubleshooting policy, rule, or DNS behavior, or optimizing Sur... |
 
 ## 工作流 & 协作 (1)
@@ -53,4 +54,4 @@
 
 ---
 
-**共计 18 个 Skill**
+**共计 19 个 Skill**
